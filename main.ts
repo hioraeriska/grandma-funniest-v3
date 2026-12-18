@@ -1,12 +1,16 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const greeting = "Sweetie, I hid $20 in your coat.";
-const coverStory = "If your mother asks, it was always there";
-const punchline = "and I'm just a frail old liar.";
+const coatSecret = "Sweetie, I hid $20 in your coat.";
+const motherCover = "If your mother asks, it was always there";
+const frailLiarPunch = "and I'm just a frail old liar.";
 
-const line = `${greeting} ${coverStory} ${punchline}`;
+function composeLine(parts: string[]): string {
+  return parts.join(" ");
+}
+
+const entryLine = composeLine([coatSecret, motherCover, frailLiarPunch]);
 
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outputDir, { recursive: true });
-writeFileSync(join(outputDir, "entry.txt"), `${line}\n`, "utf8");
+writeFileSync(join(outputDir, "entry.txt"), `${entryLine}\n`, "utf8");
